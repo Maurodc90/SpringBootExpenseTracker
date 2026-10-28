@@ -7,6 +7,11 @@ spring:
     driverClassName: org.postgresql.Driver
     username: ${DB_USERNAME} # set as an environment variable, not hardcoded
     password: ${DB_PASSWORD} # set as an environment variable, not hardcoded
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 0
+      idle-timeout: 60000
+      max-lifetime: 240000
   jpa:
     hibernate:
       ddl-auto: update # update the schema to match the entities, never wipe data (safe for PostgreSQL)
