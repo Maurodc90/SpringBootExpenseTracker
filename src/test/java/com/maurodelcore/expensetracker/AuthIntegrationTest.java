@@ -67,8 +67,8 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(signupJson("", " ")))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.username").value("username must not be blank"))
-                .andExpect(jsonPath("$.password").value("password must not be blank"))
+                .andExpect(jsonPath("$.username").value("Please choose a valid username"))
+                .andExpect(jsonPath("$.password").value("Please enter a valid password"))
                 .andExpect(jsonPath("$.fullName").doesNotExist());
     }
 
@@ -83,7 +83,7 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(bodyWithoutFullName))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.fullName").value("fullName must not be blank"));
+                .andExpect(jsonPath("$.fullName").value("Please enter your full name"));
     }
 
     /** Logging in with a blank username returns 400 naming only that field. */
