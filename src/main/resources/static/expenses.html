@@ -12,8 +12,54 @@
 
 <main>
     <h2>My expenses</h2>
+
+<!--    Expense -->
+    <h2>Add expense</h2>
+
+    <label for="date">Date</label>
+    <input type="date" id="date">
+
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" step="0.01">
+
+    <label for="category">Category</label>
+    <select id="category">
+        <option value="" disabled selected>Select a category</option>
+        <option value="Buying">Buying</option>
+        <option value="Going Out">Going Out</option>
+        <option value="Health and Beauty">Health and Beauty</option>
+        <option value="Groceries">Groceries</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Street Food">Street Food</option>
+        <option value="Work Food">Work Food</option>
+        <option value="Subscription">Subscription</option>
+        <option value="Travel">Travel</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Education">Education</option>
+        <option value="Gifts">Gifts</option>
+        <option value="Others">Others</option>
+    </select>
+
+    <label for="account">Account</label>
+    <select id="account">
+        <option value="" disabled selected>Select an account</option>
+        <option value="Cash">Cash</option>
+        <option value="Card">Card</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+    </select>
+
+    <label for="note">Note (optional)</label>
+    <input type="text" id="note">
+
+    <button id="add-button">Add</button>
+
+    <p id="message"></p>
+
+<!--    Expense List-->
     <ul id="expenses-list"></ul>
 
+<!--    Log Out-->
     <button id="logout-button">Log Out</button>
 </main>
 

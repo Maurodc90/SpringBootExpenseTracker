@@ -21,7 +21,7 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
      * @param userId the id of the user who owns the expenses
      * @return the user's expenses ordered by date descending, empty if there are none
      */
-    List<Expense> findAllByUserIdOrderByDateDesc(Long userId);
+    List<Expense> findAllByUserIdOrderByDateDescIdDesc(Long userId);
 
     /**
      * Finds one expense by id, only if it belongs to the given user.

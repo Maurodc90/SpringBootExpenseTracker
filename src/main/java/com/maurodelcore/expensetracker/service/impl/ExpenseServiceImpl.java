@@ -38,7 +38,7 @@ public class ExpenseServiceImpl implements ExpenseService {
      */
     @Override
     public List<Expense> getAllUserExpenses(Long userId) {
-        return new ArrayList<>(expenseRepository.findAllByUserIdOrderByDateDesc(userId));
+        return new ArrayList<>(expenseRepository.findAllByUserIdOrderByDateDescIdDesc(userId));
     }
 
     /**
@@ -46,7 +46,7 @@ public class ExpenseServiceImpl implements ExpenseService {
      */
     @Override
     public List<Expense> getExpensesByDay(String date, Long userID) {
-        return expenseRepository.findAllByUserIdOrderByDateDesc(userID).stream()
+        return expenseRepository.findAllByUserIdOrderByDateDescIdDesc(userID).stream()
                 .filter(expense -> expense.getDate().equals(date))
                 .toList();
     }
@@ -56,7 +56,7 @@ public class ExpenseServiceImpl implements ExpenseService {
      */
     @Override
     public List<Expense> getExpensesByCategoryAndMonth(String category, String month, Long userId) {
-        return expenseRepository.findAllByUserIdOrderByDateDesc(userId).stream()
+        return expenseRepository.findAllByUserIdOrderByDateDescIdDesc(userId).stream()
                 .filter(expense -> expense.getCategory().equalsIgnoreCase(category) &&
                         expense.getDate().startsWith(month))
                 .toList();
@@ -67,7 +67,7 @@ public class ExpenseServiceImpl implements ExpenseService {
      */
     @Override
     public List<String> getAllExpensesCategories(Long userId) {
-        return expenseRepository.findAllByUserIdOrderByDateDesc(userId)
+        return expenseRepository.findAllByUserIdOrderByDateDescIdDesc(userId)
                 .stream()
                 .map(Expense::getCategory)
                 .distinct()

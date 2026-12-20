@@ -30,25 +30,26 @@ public class Expense {
     /**
      * The date of the expense, stored as text.
      */
-    @NotBlank(message = "date is required")
+    @NotBlank(message = "Please select a date")
     private String date;
 
     /**
      * The amount of money spent.
      */
-    @NotNull(message = "amount is required")
-    @Positive(message = "amount must be greater than zero")
+    @NotNull(message = "Please enter an amount")
+    @Positive(message = "Please enter an amount greater than zero")
     private Double amount;
 
     /**
      * The category of the expense (for example "Food").
      */
-    @NotBlank(message = "category is required")
+    @NotBlank(message = "Please select a category")
     private String category;
 
     /**
      * The account the expense was paid from.
      */
+    @NotBlank(message = "Please select an account")
     private String account;
 
     /**
