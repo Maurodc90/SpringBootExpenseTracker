@@ -107,7 +107,7 @@ class ExpenseIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(expenseJson(0)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.amount").value("amount must be greater than zero"));
+                .andExpect(jsonPath("$.amount").value("Please enter an amount greater than zero"));
     }
 
     /** Adding an expense without a category and a date returns 400 naming both fields. */
@@ -123,8 +123,8 @@ class ExpenseIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(bodyWithoutCategoryAndDate))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.category").value("category is required"))
-                .andExpect(jsonPath("$.date").value("date is required"));
+                .andExpect(jsonPath("$.category").value("Please select a category"))
+                .andExpect(jsonPath("$.date").value("Please select a date"));
     }
 
     /** Updating an expense with a negative amount returns 400 and leaves the expense unchanged. */
@@ -138,7 +138,7 @@ class ExpenseIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(expenseJson(-5)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.amount").value("amount must be greater than zero"));
+                .andExpect(jsonPath("$.amount").value("Please enter an amount greater than zero"));
 
         mockMvc.perform(get("/expenses/" + id)
                         .header("Authorization", bearer(token)))
