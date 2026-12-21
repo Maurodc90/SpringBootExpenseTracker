@@ -59,6 +59,54 @@
 <!--    Expense List-->
     <ul id="expenses-list"></ul>
 
+<!--    Dialog-->
+    <dialog id="edit-dialog">
+        <h2>Edit expense</h2>
+
+        <input type="hidden" id="edit-id">
+
+        <label for="edit-date">Date</label>
+        <input type="date" id="edit-date">
+
+        <label for="edit-amount">Amount</label>
+        <input type="number" id="edit-amount" step="0.01">
+
+        <label for="edit-category">Category</label>
+        <select id="edit-category">
+            <option value="" disabled selected>Select a category</option>
+            <option value="Buying">Buying</option>
+            <option value="Going Out">Going Out</option>
+            <option value="Health and Beauty">Health and Beauty</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Street Food">Street Food</option>
+            <option value="Work Food">Work Food</option>
+            <option value="Subscription">Subscription</option>
+            <option value="Travel">Travel</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Education">Education</option>
+            <option value="Gifts">Gifts</option>
+            <option value="Others">Others</option>
+        </select>
+
+        <label for="edit-account">Account</label>
+        <select id="edit-account">
+            <option value="" disabled selected>Select an account</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <label for="edit-note">Note (optional)</label>
+        <input type="text" id="edit-note">
+
+        <p id="edit-message"></p>
+
+        <button id="save-button">Save</button>
+        <button id="cancel-button">Cancel</button>
+    </dialog>
+
 <!--    Log Out-->
     <button id="logout-button">Log Out</button>
 </main>
