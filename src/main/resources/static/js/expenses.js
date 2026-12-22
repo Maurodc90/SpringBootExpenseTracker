@@ -29,7 +29,7 @@ const cancelButton = document.getElementById("cancel-button");
 
 /**
  * Loads the logged-in user's expenses from the server and redraws the list.
- * Sends the user to the login page when the token is missing or rejected.
+ * Sends the user to the login page when there is no token.
  */
 async function loadExpenses() {
     const token = sessionStorage.getItem("token");
@@ -38,15 +38,7 @@ async function loadExpenses() {
         return;
     }
 
-    const response = await fetch("/expenses", {
-        method: "GET",
-        headers: { "Authorization": "Bearer " + token }
-    });
-
-    if (response.status === 401) {
-        logout();
-        return;
-    }
+    const response = await sendRequest("/expenses", "GET");
     if (!response.ok) {
         message.textContent = "Could not load your expenses";
         return;
@@ -104,11 +96,13 @@ function editExpense(expense) {
     editNote.value = expense.note;
     editMessage.textContent = "";
     editDialog.showModal();
-
 }
 
-async function saveEdit(){
-
+/**
+ * Sends the values of the edit dialog to the server and closes the dialog on success.
+ * Validation messages from the server are shown inside the dialog.
+ */
+async function saveEdit() {
     const date = editDate.value;
     const amount = Number(editAmount.value);
     const category = editCategory.value;
@@ -116,13 +110,8 @@ async function saveEdit(){
     const note = editNote.value;
 
     const expense = {date: date, amount: amount, category: category, account: account, note: note};
-    const token = sessionStorage.getItem("token");
 
-    const edited = await fetch("/expenses/" + editId.value, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
-        body: JSON.stringify(expense)
-    });
+    const edited = await sendRequest("/expenses/" + editId.value, "PUT", expense);
 
     if (edited.ok) {
         loadExpenses();
@@ -134,17 +123,12 @@ async function saveEdit(){
         editMessage.textContent = Object.values(errors).join(", ");
         return;
     }
-    if (edited.status === 401) {
-        logout();
-        return;
-    }
     if (edited.status === 404) {
         editMessage.textContent = "This expense no longer exists";
         loadExpenses();
         return;
     }
     editMessage.textContent = "Something went wrong";
-
 }
 
 /**
@@ -153,20 +137,10 @@ async function saveEdit(){
  * @param expenseId the id of the expense to delete
  */
 async function deleteExpense(expenseId) {
-    const token = sessionStorage.getItem("token");
-    const deleted = await fetch("/expenses/" + expenseId, {
-        method: "DELETE",
-        headers: { "Authorization": "Bearer " + token }
-
-    });
-
+    const deleted = await sendRequest("/expenses/" + expenseId, "DELETE");
 
     if (deleted.ok) {
         loadExpenses();
-        return;
-    }
-    if (deleted.status === 401) {
-        logout();
         return;
     }
     if (deleted.status === 404) {
@@ -175,14 +149,6 @@ async function deleteExpense(expenseId) {
         return;
     }
     message.textContent = "Something went wrong";
-}
-
-/**
- * Forgets the token and sends the user to the login page.
- */
-function logout() {
-    sessionStorage.removeItem("token");
-    window.location.href = "login.html";
 }
 
 
@@ -197,12 +163,8 @@ addExpenseButton.addEventListener("click", async function () {
 
     const expense = {date: date, amount: amount, category: category, account: account, note: note};
 
-    const token = sessionStorage.getItem("token");
-    const addExpense = await fetch("/expenses", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
-        body: JSON.stringify(expense)
-    });
+    const addExpense = await sendRequest("/expenses", "POST", expense);
+
     if (addExpense.ok) {
         dateInput.value = "";
         amountInput.value = "";
@@ -212,18 +174,19 @@ addExpenseButton.addEventListener("click", async function () {
         message.textContent = "";
 
         loadExpenses();
-
-    } else {
-        if (addExpense.status === 400) {
-            const errors = await addExpense.json();
-            message.textContent = Object.values(errors).join(", ");
-        }
+        return;
     }
+    if (addExpense.status === 400) {
+        const errors = await addExpense.json();
+        message.textContent = Object.values(errors).join(", ");
+        return;
+    }
+    message.textContent = "Something went wrong";
 });
 
-saveButton.addEventListener("click", function (){
+saveButton.addEventListener("click", function () {
     saveEdit();
-})
+});
 
 cancelButton.addEventListener("click", function () {
     editDialog.close();
