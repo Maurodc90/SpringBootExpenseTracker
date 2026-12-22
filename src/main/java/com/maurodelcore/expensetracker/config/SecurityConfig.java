@@ -86,7 +86,7 @@ public class SecurityConfig {
                         // Public before the user has a token (the first matching rule wins).
                         // /error must be public too: Spring forwards errors to /error internally,
                         // and that forward is checked by these rules again; otherwise a 403 would turn into a 401.
-                        .requestMatchers("/signup/**", "/login/**", "/error/**", "/*.html","/css/**", "/js/**").permitAll()
+                        .requestMatchers( "/" , "/signup/**", "/login/**", "/error/**", "/*.html","/css/**", "/js/**").permitAll()
                         // Only users with the ADMIN role can access the admin endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         // All other endpoints require the USER role, so admins cannot manage expenses

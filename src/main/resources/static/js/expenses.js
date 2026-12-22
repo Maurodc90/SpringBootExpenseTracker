@@ -78,6 +78,10 @@ function buildExpenseItem(expense) {
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
     deleteButton.addEventListener("click", function () {
+        const answer = confirm("Delete this expense?");
+        if (answer === false) {
+            return;
+        }
         deleteExpense(expense.id);
     });
 
@@ -104,7 +108,6 @@ function editExpense(expense) {
 }
 
 async function saveEdit(){
-//     --------------------------------------------------------------------------------------------------------
 
     const date = editDate.value;
     const amount = Number(editAmount.value);
@@ -156,6 +159,7 @@ async function deleteExpense(expenseId) {
         headers: { "Authorization": "Bearer " + token }
 
     });
+
 
     if (deleted.ok) {
         loadExpenses();

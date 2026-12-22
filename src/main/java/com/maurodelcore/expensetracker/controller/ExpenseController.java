@@ -35,15 +35,6 @@ public class ExpenseController {
         this.userService = userService;
     }
 
-    /**
-     * Basic landing endpoint confirming the application is running.
-     *
-     * @return a static greeting string
-     */
-    @GetMapping("/")
-    public String start() {
-        return "Expenses Tracker!";
-    }
 
     /**
      * Returns all expenses owned by the authenticated user.
