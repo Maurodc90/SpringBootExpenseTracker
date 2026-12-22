@@ -4,26 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login | Expense Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet">
+    <link href="css/theme.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
 </head>
 <body>
+<script src="js/theme.js"></script>
+
 <header>
-    <h1>Expense Tracker</h1>
+    <nav>
+        <a href="index.html" class="app-title max">Expense Tracker</a>
+        <button id="theme-button" class="circle transparent" aria-label="Switch theme"></button>
+    </nav>
 </header>
 
-<main>
-    <h2>Login</h2>
+<main class="responsive">
+    <div class="auth-card">
+        <h5>Log in</h5>
 
-    <label for="username">Username</label>
-    <input id="username" type="text" placeholder="Your username">
+        <div class="field label border">
+            <input id="username" type="text" placeholder=" ">
+            <label for="username">Username</label>
+        </div>
 
-    <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Your password">
+        <div class="field label border">
+            <input id="password" type="password" placeholder=" ">
+            <label for="password">Password</label>
+        </div>
 
-    <button id="login-button">Login</button>
-    <p id="message"></p>
+        <p id="message" class="error-text"></p>
 
-    <p>No account yet? <a href="signup.html">Create one</a></p>
-    <a href="index.html">Back to home</a>
+        <button id="login-button" class="full">Log in</button>
+
+        <p class="auth-links">No account yet? <a href="signup.html">Create one</a></p>
+        <p class="auth-links"><a href="index.html">Back to home</a></p>
+    </div>
 </main>
 
 <footer>

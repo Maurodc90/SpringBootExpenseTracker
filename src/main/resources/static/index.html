@@ -4,22 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Expense Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet">
+    <link href="css/theme.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
 </head>
 <body>
+<script src="js/theme.js"></script>
+
 <header>
-    <h1>Expense Tracker</h1>
+    <nav>
+        <a href="index.html" class="app-title max">Expense Tracker</a>
+        <button id="theme-button" class="circle transparent" aria-label="Switch theme"></button>
+    </nav>
 </header>
 
-<main>
-    <h2>Know where your money goes</h2>
-    <p>Track your spending in one place and stay on top of your budget.</p>
-    <ul>
-        <li>Add, edit and delete your expenses</li>
-        <li>Filter by date or category</li>
-        <li>Your data stays private to your account</li>
-    </ul>
-    <a href="login.html">Login</a>
-    <a href="signup.html">Create an Account</a>
+<main class="responsive">
+    <section class="hero">
+        <h1>Know where your money goes</h1>
+        <p class="lead">Track your spending in one place and stay on top of your budget.</p>
+
+        <ul class="feature-list">
+            <li>Add, edit and delete your expenses</li>
+            <li>Filter by date or category</li>
+            <li>Your data stays private to your account</li>
+        </ul>
+
+        <div class="hero-actions">
+            <a class="button" href="login.html">Log in</a>
+            <a class="button border" href="signup.html">Create an account</a>
+        </div>
+    </section>
 </main>
 
 <footer>

@@ -1,39 +1,30 @@
 // ===== Page elements =====
-
-const list = document.getElementById("expenses-list");
+const tableBody = document.getElementById("expenses-list");
 const logoutButton = document.getElementById("logout-button");
+const addOpenButton = document.getElementById("add-open-button");
+const message = document.getElementById("message");
 
-// add form
-const addExpenseButton = document.getElementById("add-button");
+// Dialog (used for both adding and editing)
+const expenseDialog = document.getElementById("expense-dialog");
+const dialogTitle = document.getElementById("dialog-title");
+const expenseId = document.getElementById("expense-id");
 const dateInput = document.getElementById("date");
 const amountInput = document.getElementById("amount");
 const categoryInput = document.getElementById("category");
 const accountInput = document.getElementById("account");
 const noteInput = document.getElementById("note");
-const message = document.getElementById("message");
-
-// edit dialog
-const editDialog = document.getElementById("edit-dialog");
-const editId = document.getElementById("edit-id");
-const editDate = document.getElementById("edit-date");
-const editAmount = document.getElementById("edit-amount");
-const editCategory = document.getElementById("edit-category");
-const editAccount = document.getElementById("edit-account");
-const editNote = document.getElementById("edit-note");
-const editMessage = document.getElementById("edit-message");
+const dialogMessage = document.getElementById("dialog-message");
 const saveButton = document.getElementById("save-button");
 const cancelButton = document.getElementById("cancel-button");
-
 
 // ===== Functions =====
 
 /**
- * Loads the logged-in user's expenses from the server and redraws the list.
- * Sends the user to the login page when there is no token.
+ * Loads the logged-in user's expenses and redraws the table.
+ * Sends the user to the login page if there is no token.
  */
 async function loadExpenses() {
-    const token = sessionStorage.getItem("token");
-    if (token === null) {
+    if (sessionStorage.getItem("token") === null) {
         window.location.href = "login.html";
         return;
     }
@@ -45,105 +36,162 @@ async function loadExpenses() {
     }
 
     const expenses = await response.json();
-    list.textContent = "";
+    tableBody.textContent = "";
     for (const expense of expenses) {
-        list.appendChild(buildExpenseItem(expense));
+        tableBody.appendChild(buildExpenseRow(expense));
     }
 }
 
 /**
- * Builds one list line for an expense, with its Edit and Delete buttons.
+ * Turns a date like 2026-12-23 into a friendlier one like 23 Dec 2026.
  *
- * @param expense the expense to show
- * @return the list item, ready to be added to the list
+ * @param {string} isoDate the date as year-month-day
+ * @returns {string} the friendly date, or the original text if it is not a valid date
  */
-function buildExpenseItem(expense) {
-    const item = document.createElement("li");
-    item.textContent = expense.category + " - " + expense.amount + " - " + expense.date;
+function formatDate(isoDate) {
+    const date = new Date(isoDate + "T00:00:00");
+    if (Number.isNaN(date.getTime())) {
+        return isoDate;
+    }
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/**
+ * Builds one table cell holding plain text.
+ *
+ * @param {string} text      the text to show; null or undefined shows an empty cell
+ * @param {string} className the CSS class that says which column this cell belongs to
+ * @returns {HTMLTableCellElement} the finished cell
+ */
+function buildCell(text, className) {
+    const cell = document.createElement("td");
+    cell.textContent = text ?? "";
+    cell.classList.add(className);
+    return cell;
+}
+
+/**
+ * Builds one table row for an expense, with Edit and Delete buttons.
+ *
+ * @param {Object} expense the expense returned by the server
+ * @returns {HTMLTableRowElement} the finished row
+ */
+function buildExpenseRow(expense) {
+    const row = document.createElement("tr");
+
+    row.appendChild(buildCell(formatDate(expense.date), "cell-date"));
+    row.appendChild(buildCell(expense.amount.toFixed(2), "cell-amount"));
+    row.appendChild(buildCell(expense.category, "cell-category"));
+    row.appendChild(buildCell(expense.account, "cell-account"));
+    row.appendChild(buildCell(expense.note, "cell-note"));
 
     const editButton = document.createElement("button");
-    editButton.textContent = "Edit expense";
-    editButton.addEventListener("click", function () {
-        editExpense(expense);
-    });
+    editButton.textContent = "Edit";
+    editButton.classList.add("transparent", "small", "row-button");
+    editButton.addEventListener("click", () => openEditDialog(expense));
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
-    deleteButton.addEventListener("click", function () {
-        const answer = confirm("Delete this expense?");
-        if (answer === false) {
-            return;
+    deleteButton.classList.add("transparent", "small", "row-button", "danger");
+    deleteButton.addEventListener("click", () => {
+        if (confirm("Delete this expense?")) {
+            deleteExpense(expense.id);
         }
-        deleteExpense(expense.id);
     });
 
-    item.appendChild(editButton);
-    item.appendChild(deleteButton);
-    return item;
+    const actionsCell = document.createElement("td");
+    actionsCell.classList.add("cell-actions");
+    actionsCell.appendChild(editButton);
+    actionsCell.appendChild(deleteButton);
+    row.appendChild(actionsCell);
+
+    return row;
 }
 
 /**
- * Fills the edit dialog with the values of an expense and opens it.
+ * Opens the dialog with empty boxes, ready to add a new expense.
+ */
+function openAddDialog() {
+    dialogTitle.textContent = "Add expense";
+    expenseId.value = "";
+    dateInput.value = "";
+    amountInput.value = "";
+    categoryInput.value = "";
+    accountInput.value = "";
+    noteInput.value = "";
+    dialogMessage.textContent = "";
+    expenseDialog.showModal();
+}
+
+/**
+ * Opens the dialog filled with an existing expense, ready to edit it.
  *
- * @param expense the expense the user wants to change
+ * @param {Object} expense the expense to edit
  */
-function editExpense(expense) {
-    editId.value = expense.id;
-    editDate.value = expense.date;
-    editAmount.value = expense.amount;
-    editCategory.value = expense.category;
-    editAccount.value = expense.account;
-    editNote.value = expense.note;
-    editMessage.textContent = "";
-    editDialog.showModal();
+function openEditDialog(expense) {
+    dialogTitle.textContent = "Edit expense";
+    expenseId.value = expense.id;
+    dateInput.value = expense.date;
+    amountInput.value = expense.amount;
+    categoryInput.value = expense.category;
+    accountInput.value = expense.account;
+    noteInput.value = expense.note ?? "";
+    dialogMessage.textContent = "";
+    expenseDialog.showModal();
 }
 
 /**
- * Sends the values of the edit dialog to the server and closes the dialog on success.
- * Validation messages from the server are shown inside the dialog.
+ * Saves the dialog: creates a new expense when the hidden id is empty,
+ * updates the existing one when it holds an id.
  */
-async function saveEdit() {
-    const date = editDate.value;
-    const amount = Number(editAmount.value);
-    const category = editCategory.value;
-    const account = editAccount.value;
-    const note = editNote.value;
+async function saveExpense() {
+    const isEditing = expenseId.value !== "";
 
-    const expense = {date: date, amount: amount, category: category, account: account, note: note};
+    const expense = {
+        date: dateInput.value,
+        amount: Number(amountInput.value),
+        category: categoryInput.value,
+        account: accountInput.value,
+        note: noteInput.value
+    };
 
-    const edited = await sendRequest("/expenses/" + editId.value, "PUT", expense);
+    const response = isEditing
+        ? await sendRequest("/expenses/" + expenseId.value, "PUT", expense)
+        : await sendRequest("/expenses", "POST", expense);
 
-    if (edited.ok) {
+    if (response.ok) {
+        message.textContent = "";
         loadExpenses();
-        editDialog.close();
+        expenseDialog.close();
         return;
     }
-    if (edited.status === 400) {
-        const errors = await edited.json();
-        editMessage.textContent = Object.values(errors).join(", ");
+    if (response.status === 400) {
+        const errors = await response.json();
+        dialogMessage.textContent = Object.values(errors).join(", ");
         return;
     }
-    if (edited.status === 404) {
-        editMessage.textContent = "This expense no longer exists";
+    if (response.status === 404) {
+        dialogMessage.textContent = "This expense no longer exists";
         loadExpenses();
         return;
     }
-    editMessage.textContent = "Something went wrong";
+    dialogMessage.textContent = "Something went wrong";
 }
 
 /**
- * Deletes one expense on the server, then reloads the list.
+ * Deletes an expense and refreshes the table.
  *
- * @param expenseId the id of the expense to delete
+ * @param {number} id the id of the expense to delete
  */
-async function deleteExpense(expenseId) {
-    const deleted = await sendRequest("/expenses/" + expenseId, "DELETE");
+async function deleteExpense(id) {
+    const response = await sendRequest("/expenses/" + id, "DELETE");
 
-    if (deleted.ok) {
+    if (response.ok) {
+        message.textContent = "";
         loadExpenses();
         return;
     }
-    if (deleted.status === 404) {
+    if (response.status === 404) {
         message.textContent = "The expense was already deleted";
         loadExpenses();
         return;
@@ -151,51 +199,11 @@ async function deleteExpense(expenseId) {
     message.textContent = "Something went wrong";
 }
 
-
 // ===== Button listeners =====
 
-addExpenseButton.addEventListener("click", async function () {
-    const date = dateInput.value;
-    const amount = Number(amountInput.value);
-    const category = categoryInput.value;
-    const account = accountInput.value;
-    const note = noteInput.value;
+addOpenButton.addEventListener("click", openAddDialog);
+saveButton.addEventListener("click", saveExpense);
+cancelButton.addEventListener("click", () => expenseDialog.close());
+logoutButton.addEventListener("click", logout);
 
-    const expense = {date: date, amount: amount, category: category, account: account, note: note};
-
-    const addExpense = await sendRequest("/expenses", "POST", expense);
-
-    if (addExpense.ok) {
-        dateInput.value = "";
-        amountInput.value = "";
-        noteInput.value = "";
-        categoryInput.value = "";
-        accountInput.value = "";
-        message.textContent = "";
-
-        loadExpenses();
-        return;
-    }
-    if (addExpense.status === 400) {
-        const errors = await addExpense.json();
-        message.textContent = Object.values(errors).join(", ");
-        return;
-    }
-    message.textContent = "Something went wrong";
-});
-
-saveButton.addEventListener("click", function () {
-    saveEdit();
-});
-
-cancelButton.addEventListener("click", function () {
-    editDialog.close();
-});
-
-logoutButton.addEventListener("click", function () {
-    logout();
-});
-
-
-// ===== Start =====
 loadExpenses();

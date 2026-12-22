@@ -4,117 +4,114 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My expenses | Expense Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet">
+    <link href="css/theme.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
 </head>
 <body>
+<script src="js/theme.js"></script>
+
 <header>
-    <h1>Expense Tracker</h1>
+    <nav>
+        <span class="app-title max">Expense Tracker</span>
+        <button id="theme-button" class="circle transparent" aria-label="Switch theme"></button>
+        <button id="logout-button" class="border">Log out</button>
+    </nav>
 </header>
 
-<main>
-    <h2>My expenses</h2>
+<main class="responsive">
+    <div class="page-head">
+        <h5>My expenses</h5>
+        <button id="add-open-button" aria-label="Add expense"><span class="plus">+</span><span class="label">Add expense</span></button>
+    </div>
 
-<!--    Expense -->
-    <h2>Add expense</h2>
+    <p id="message" class="error-text"></p>
 
-    <label for="date">Date</label>
-    <input type="date" id="date">
+    <!-- Expense list -->
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th class="cell-amount">Amount</th>
+                <th>Category</th>
+                <th>Account</th>
+                <th>Note</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="expenses-list"></tbody>
+        </table>
+    </div>
 
-    <label for="amount">Amount</label>
-    <input type="number" id="amount" step="0.01">
+    <!-- One dialog for both adding and editing -->
+    <dialog id="expense-dialog">
+        <h5 id="dialog-title">Add expense</h5>
 
-    <label for="category">Category</label>
-    <select id="category">
-        <option value="" disabled selected>Select a category</option>
-        <option value="Buying">Buying</option>
-        <option value="Going Out">Going Out</option>
-        <option value="Health and Beauty">Health and Beauty</option>
-        <option value="Groceries">Groceries</option>
-        <option value="Shopping">Shopping</option>
-        <option value="Street Food">Street Food</option>
-        <option value="Work Food">Work Food</option>
-        <option value="Subscription">Subscription</option>
-        <option value="Travel">Travel</option>
-        <option value="Transport">Transport</option>
-        <option value="Bills">Bills</option>
-        <option value="Education">Education</option>
-        <option value="Gifts">Gifts</option>
-        <option value="Others">Others</option>
-    </select>
+        <!-- Empty means "adding", a number means "editing that expense" -->
+        <input type="hidden" id="expense-id">
 
-    <label for="account">Account</label>
-    <select id="account">
-        <option value="" disabled selected>Select an account</option>
-        <option value="Cash">Cash</option>
-        <option value="Card">Card</option>
-        <option value="Bank Transfer">Bank Transfer</option>
-    </select>
+        <div class="field label border">
+            <input type="date" id="date" class="active">
+            <label for="date" class="active">Date</label>
+        </div>
 
-    <label for="note">Note (optional)</label>
-    <input type="text" id="note">
+        <div class="field label border">
+            <input type="number" id="amount" step="0.01" placeholder=" ">
+            <label for="amount">Amount</label>
+        </div>
 
-    <button id="add-button">Add</button>
+        <div class="field label border">
+            <select id="category" class="active">
+                <option value="" disabled selected>Select a category</option>
+                <option value="Buying">Buying</option>
+                <option value="Going Out">Going Out</option>
+                <option value="Health and Beauty">Health and Beauty</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Street Food">Street Food</option>
+                <option value="Work Food">Work Food</option>
+                <option value="Subscription">Subscription</option>
+                <option value="Travel">Travel</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Gifts">Gifts</option>
+                <option value="Others">Others</option>
+            </select>
+            <label for="category" class="active">Category</label>
+        </div>
 
-    <p id="message"></p>
+        <div class="field label border">
+            <select id="account" class="active">
+                <option value="" disabled selected>Select an account</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+            <label for="account" class="active">Account</label>
+        </div>
 
-<!--    Expense List-->
-    <ul id="expenses-list"></ul>
+        <div class="field label border">
+            <input type="text" id="note" placeholder=" ">
+            <label for="note">Note (optional)</label>
+        </div>
 
-<!--    Dialog-->
-    <dialog id="edit-dialog">
-        <h2>Edit expense</h2>
+        <p id="dialog-message" class="error-text"></p>
 
-        <input type="hidden" id="edit-id">
-
-        <label for="edit-date">Date</label>
-        <input type="date" id="edit-date">
-
-        <label for="edit-amount">Amount</label>
-        <input type="number" id="edit-amount" step="0.01">
-
-        <label for="edit-category">Category</label>
-        <select id="edit-category">
-            <option value="" disabled selected>Select a category</option>
-            <option value="Buying">Buying</option>
-            <option value="Going Out">Going Out</option>
-            <option value="Health and Beauty">Health and Beauty</option>
-            <option value="Groceries">Groceries</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Street Food">Street Food</option>
-            <option value="Work Food">Work Food</option>
-            <option value="Subscription">Subscription</option>
-            <option value="Travel">Travel</option>
-            <option value="Transport">Transport</option>
-            <option value="Bills">Bills</option>
-            <option value="Education">Education</option>
-            <option value="Gifts">Gifts</option>
-            <option value="Others">Others</option>
-        </select>
-
-        <label for="edit-account">Account</label>
-        <select id="edit-account">
-            <option value="" disabled selected>Select an account</option>
-            <option value="Cash">Cash</option>
-            <option value="Card">Card</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-        </select>
-
-        <label for="edit-note">Note (optional)</label>
-        <input type="text" id="edit-note">
-
-        <p id="edit-message"></p>
-
-        <button id="save-button">Save</button>
-        <button id="cancel-button">Cancel</button>
+        <nav>
+            <button id="cancel-button" class="border">Cancel</button>
+            <button id="save-button">Save</button>
+        </nav>
     </dialog>
-
-<!--    Log Out-->
-    <button id="logout-button">Log Out</button>
 </main>
 
 <footer>
     <p>Built with <span class="heart">♥</span> by Mauro Del Core</p>
     <a href="https://github.com/Maurodc90" target="_blank" rel="noopener">GitHub</a>
 </footer>
+
 <script src="js/api.js"></script>
 <script src="js/expenses.js"></script>
 </body>

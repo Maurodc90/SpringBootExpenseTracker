@@ -1,0 +1,345 @@
+/* Catppuccin Latte (light) and Mocha (dark) on top of Beer CSS.
+   Style: calm, one blue accent, soft cards, system font. */
+
+body.light {
+    --accent: #1e66f5;
+    --on-accent: #ffffff;
+    --page: #eff1f5;
+    --card: #ffffff;
+    --text: #4c4f69;
+    --muted: #6c6f85;
+    --line: #dce0e8;
+    --hover: #f4f5f9;
+    --danger: #d20f39;
+}
+
+body.dark {
+    --accent: #89b4fa;
+    --on-accent: #11111b;
+    --page: #181825;
+    --card: #1e1e2e;
+    --text: #cdd6f4;
+    --muted: #a6adc8;
+    --line: #313244;
+    --hover: #262637;
+    --danger: #f38ba8;
+}
+
+/* Map the palette onto Beer CSS's own variables */
+body.light, body.dark {
+    --primary: var(--accent);
+    --on-primary: var(--on-accent);
+    --primary-container: var(--hover);
+    --on-primary-container: var(--accent);
+    --secondary: var(--muted);
+    --on-secondary: var(--card);
+    --secondary-container: var(--hover);
+    --on-secondary-container: var(--text);
+    --tertiary: var(--muted);
+    --tertiary-container: var(--hover);
+    --on-tertiary-container: var(--text);
+    --error: var(--danger);
+    --on-error: var(--card);
+    --background: var(--page);
+    --on-background: var(--text);
+    --surface: var(--card);
+    --on-surface: var(--text);
+    --surface-variant: var(--hover);
+    --on-surface-variant: var(--muted);
+    --surface-container-lowest: var(--card);
+    --surface-container-low: var(--card);
+    --surface-container: var(--card);
+    --surface-container-high: var(--card);
+    --surface-container-highest: var(--hover);
+    --outline: var(--muted);
+    --outline-variant: var(--line);
+    --inverse-surface: var(--text);
+    --inverse-on-surface: var(--page);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* Buttons: rounded rectangles instead of pills */
+button:not(.circle), .button {
+    border-radius: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+}
+
+/* Header and footer */
+header {
+    background: color-mix(in srgb, var(--page) 80%, transparent);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+}
+
+.app-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+footer a {
+    color: var(--muted);
+}
+
+/* Page heading row */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0 16px;
+}
+
+.page-head h5 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* The list sits in a soft card */
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.card th {
+    padding: 12px 16px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.card td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+}
+
+.card tbody tr:hover {
+    background: var(--hover);
+}
+
+/* Numbers line up and look calm */
+.cell-amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+th.cell-amount {
+    text-align: right;
+}
+
+.cell-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cell-date {
+    white-space: nowrap;
+}
+
+/* Quiet row buttons */
+.row-button {
+    color: var(--accent);
+}
+
+.row-button.danger {
+    color: var(--danger);
+}
+
+.error-text {
+    color: var(--danger);
+}
+
+/* Dialog: dim the page behind it and give it a comfortable width */
+dialog {
+    border-radius: 20px;
+    width: min(420px, calc(100vw - 32px));
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+dialog nav {
+    justify-content: flex-end;
+}
+
+/* Phone: each expense becomes a small card-like row */
+@media (max-width: 600px) {
+    .card thead {
+        display: none;
+    }
+
+    .card tbody tr {
+        border-radius: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        grid-template-areas:
+            "category category amount"
+            "date account account"
+            "note note note"
+            "actions actions actions";
+        gap: 2px 8px;
+        padding: 14px 16px;
+        border-top: 1px solid var(--line);
+    }
+
+    .card tbody tr:first-child {
+        border-top: none;
+    }
+
+    .card td {
+        display: block;
+        padding: 0;
+        border: none;
+    }
+
+    .cell-category { grid-area: category; font-weight: 600; }
+    .cell-amount   { grid-area: amount; }
+    .cell-date     { grid-area: date; color: var(--muted); font-size: 0.85rem; }
+    .cell-account  { grid-area: account; color: var(--muted); font-size: 0.85rem; }
+    .cell-note     { grid-area: note; color: var(--muted); font-size: 0.85rem; }
+    .cell-actions  { grid-area: actions; text-align: left; margin-top: 6px; }
+    .cell-note:empty { display: none; }
+
+    /* The Add button becomes a round "+" in the corner */
+    #add-open-button {
+        position: fixed;
+        right: 20px;
+        bottom: 56px;
+        z-index: 10;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        border-radius: 50%;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    #add-open-button .label {
+        display: none;
+    }
+}
+
+#add-open-button .plus {
+    font-size: 1.4rem;
+    line-height: 1;
+    margin-right: 6px;
+}
+
+@media (max-width: 600px) {
+    #add-open-button .plus {
+        margin-right: 0;
+    }
+}
+
+/* Links use the accent colour */
+a {
+    color: var(--accent);
+}
+
+.app-title {
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Login and signup: one centred card */
+.auth-card {
+    max-width: 420px;
+    margin: 48px auto;
+    padding: 32px 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.auth-card h5 {
+    margin: 0 0 24px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.auth-card button.full {
+    width: 100%;
+}
+
+.auth-links {
+    margin: 16px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Home page */
+.hero {
+    max-width: 640px;
+    margin: 56px auto;
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.hero .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.feature-list {
+    margin: 32px 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.feature-list li {
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
